@@ -1,0 +1,27 @@
+#!/bin/sh
+cd "$(dirname "$0")/.."
+echo "$*" >>calls.log
+case "$*" in
+*get-serialno*) cat serial;;
+*get-current-user*) echo 0;;
+*product.model*) echo 24095PCADG;;
+*version.sdk*) echo 36;;
+*version.release*) echo 16;;
+*security_patch*) echo 2026-03-01;;
+*'dumpsys battery') printf 'level: 75\nscale: 100\ntemperature: 331\nident: SECRET_TEST\n';;
+*'dumpsys cpuinfo') echo '17.2% TOTAL: 8.2% user';;
+*'df -k /data') echo '/dev/block/abc 100000 85000 15000 85% /data';;
+*'cat /proc/meminfo') printf 'MemTotal: 8000000 kB\nMemAvailable: 1200000 kB\n';;
+*'cat /proc/net/dev') echo ' wlan0: 4200 2 0 0 0 0 0 0 700 1 0 0 0 0 0 0';;
+*'settings get global window_animation_scale') cat motion;;
+*'settings put global window_animation_scale '*) echo "${8}" > motion;;
+*'pm list packages -e'*) echo package:com.android.systemui; if [ "$(cat pkg)" = 0 ];then echo package:com.miui.analytics;fi;;
+*'pm list packages -d'*) if [ "$(cat pkg)" = 3 ];then echo package:com.miui.analytics;fi;;
+*'dumpsys package com.miui.analytics') echo "    User 0: installed=true hidden=false enabled=$(cat pkg) instant=false";;
+*'pm disable-user'*) echo 3 >pkg;;
+*'pm default-state'*) echo 0 >pkg;;
+*'dumpsys activity services') echo '  * ServiceRecord{123 u0 com.miui.analytics/.Test - SECRET_TEST}';;
+*'settings list'*) echo name=SECRET_TEST;;
+*) echo SECRET_TEST;;
+esac
+exit 0

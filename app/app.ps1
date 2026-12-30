@@ -2,7 +2,7 @@
 Add-Type -AssemblyName PresentationFramework
 try{
 [xml]$xml=@'
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="POCO  •  Optimizer    4.0" Width="880" Height="840" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" MinWidth="730" MinHeight="560" WindowStartupLocation="CenterScreen" Background="#101318" Foreground="#F4F5F8" FontFamily="Segoe UI" FontSize="14">
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="POCO  •  Optimizer    5.0" Width="880" Height="840" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" MinWidth="730" MinHeight="560" WindowStartupLocation="CenterScreen" Background="#101318" Foreground="#F4F5F8" FontFamily="Segoe UI" FontSize="14">
 <Window.Resources>
 <Style TargetType="Button">
 <Setter Property="Background" Value="#303741"/><Setter Property="Foreground" Value="White"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="17,11"/><Setter Property="FontWeight" Value="SemiBold"/>
@@ -13,25 +13,29 @@ try{
 </Window.Resources>
 <Grid Margin="18">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-<StackPanel><TextBlock Foreground="#FFCF41" FontWeight="Bold">POCO    /    X7      •      USB     +     ADB</TextBlock>
+<StackPanel><TextBlock Foreground="#FFCF41" FontWeight="Bold">ANDROID    /    5.0       •       USB     +     DOT</TextBlock>
 <TextBlock FontSize="29" FontWeight="SemiBold" Margin="0,6,0,16">Диагностика и оптимизация</TextBlock></StackPanel>
 <Border Grid.Row="1" Background="#1D232C" CornerRadius="15" Padding="20">
-<StackPanel><TextBlock Name="status" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap">Подключите телефон по USB</TextBlock>
+<StackPanel><TextBlock Name="status" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap">Подключите один Android по USB</TextBlock>
 <TextBlock Margin="0,6,0,16" Foreground="#B0BDD1" TextWrapping="Wrap">Проверка и аудит только читают данные. Изменения требуют отдельного подтверждения.</TextBlock>
 <StackPanel Orientation="Horizontal">
 <Button Name="check">Проверить USB и MSA</Button>
 <Button Name="scan" Margin="10,0" Background="#FFCF41" Foreground="#13161C">Снимок и аудит</Button>
-<Button Name="cancel" IsEnabled="False">Стоп</Button></StackPanel></StackPanel></Border>
-<StackPanel Grid.Row="2" Margin="0,18,0,12"><TextBlock Name="step" Foreground="#80DFCE">Сначала проверьте USB. Для прокрутки списка используйте колесо мыши.</TextBlock>
+<Button Name="dotStop" Visibility="Collapsed" Background="#813938">Остановить Dot</Button><Button Name="cancel" IsEnabled="False">Стоп</Button></StackPanel></StackPanel></Border>
+<StackPanel Grid.Row="2" Margin="0,18,0,12"><TextBlock Name="step" Foreground="#80DFCE">Проверьте USB, затем откройте «Dot и GitHub». Карточки ниже предназначены для POCO X7.</TextBlock>
 <ProgressBar Height="5" Margin="0,10,0,0" Name="bar" Background="#303741" Foreground="#80DFCE" BorderThickness="0"/></StackPanel>
-<DockPanel Grid.Row="3"><Border DockPanel.Dock="Bottom" Height="96" Margin="0,6,0,0" CornerRadius="12" Background="#191E26" Padding="14"><TextBox Name="log" Background="Transparent" Foreground="#D0DAEA" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="14">Здесь появятся результаты проверки.</TextBox></Border><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Name="cards"/></ScrollViewer></DockPanel>
+<DockPanel Grid.Row="3">
+<StackPanel DockPanel.Dock="Top" Name="pendingPanel" Visibility="Collapsed" Margin="0,0,0,8">
+<TextBlock Name="pendingTitle" TextWrapping="Wrap" Foreground="#FFCF41" Margin="0,0,0,7"/>
+<StackPanel Orientation="Horizontal"><Button Name="dotNo" Margin="0,0,10,0">Отклонить</Button><Button Name="dotYes">Проверить изменение…</Button></StackPanel>
+</StackPanel><Border DockPanel.Dock="Bottom" Height="96" Margin="0,6,0,0" CornerRadius="12" Background="#191E26" Padding="14"><TextBox Name="log" Background="Transparent" Foreground="#D0DAEA" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="14">Здесь появятся результаты проверки.</TextBox></Border><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Name="cards"/></ScrollViewer></DockPanel>
 <StackPanel Grid.Row="4"><TextBlock Name="banner" Margin="0,14,0,12" TextWrapping="Wrap" Foreground="#B0BDD1">Обмен выключен. Папки private и Recovery остаются на ПК.</TextBlock>
-<StackPanel Orientation="Horizontal"><Button Name="openNet" Background="#80DFCE" Foreground="#101318" Margin="0,0,10,0">Обмен GitHub</Button><Button Name="folder">Папка отчётов</Button><Button Margin="10,0" Name="show" IsEnabled="False">Показать ChatGPT.json</Button></StackPanel></StackPanel>
+<StackPanel Orientation="Horizontal"><Button Name="openNet" Background="#80DFCE" Foreground="#101318" Margin="0,0,10,0">Dot и GitHub</Button><Button Name="folder">Папка отчётов</Button><Button Margin="10,0" Name="show" IsEnabled="False">Показать ChatGPT.json</Button></StackPanel></StackPanel>
 </Grid></Window>
 '@
 $w=[Windows.Markup.XamlReader]::Load((New-Object Xml.XmlNodeReader $xml))
 $w.Height=[Math]::Min([double]840,[double][Windows.SystemParameters]::WorkArea.Height)
-foreach($n in 'status','step','log','bar','check','scan','cancel','folder','show','cards','openNet','banner'){Set-Variable $n $w.FindName($n)}
+foreach($n in 'status','step','log','bar','check','scan','cancel','folder','show','cards','openNet','banner','pendingPanel','pendingTitle','dotNo','dotYes','dotStop'){Set-Variable $n $w.FindName($n)}
 $catalog=@'
 com.miui.msa.global|Xiaomi MSA|Оставить при отказе Android|Пакет рекламы. Если доступ MSA уже отозван, повторно отключать пакет не требуется.|#FFCF41
 com.miui.analytics|Xiaomi Analytics|По желанию|Служба OneTrack. Для ограничения аналитики, если готовы к возможным ошибкам зависимых служб.|#80DFCE
@@ -108,23 +112,23 @@ $timer.Interval=[TimeSpan]::FromMilliseconds(160)
 <Button DockPanel.Dock="Right" Name="clearNet" Margin="8,0,0,0">Забыть</Button>
 <PasswordBox Name="pat" Background="#242D3B" Foreground="White" BorderThickness="0" VerticalContentAlignment="Center" Padding="9" MaxLength="255"/>
 </DockPanel>
-<CheckBox Name="autoNet" Foreground="#F4F5F8" Margin="0,5">Отправлять новые сводки после аудита и действий до закрытия программы</CheckBox>
-<CheckBox Name="pollNet" Foreground="#F4F5F8" Margin="0,5">Проверять рекомендации каждые 30 секунд до закрытия программы</CheckBox>
+<CheckBox Name="autoNet" Foreground="#F4F5F8" Margin="0,5">4.0 · Отправлять сводки после локального аудита и действий</CheckBox>
+<CheckBox Name="pollNet" Foreground="#F4F5F8" Margin="0,5">4.0 · Проверять рекомендации каждые 30 секунд</CheckBox>
 </StackPanel>
-<TextBlock Grid.Row="1" Margin="0,9" Name="netStatus" Foreground="#80DFCE" TextWrapping="Wrap">Обмен выключен. Начните со снимка и аудита.</TextBlock>
+<TextBlock Grid.Row="1" Margin="0,9" Name="netStatus" Foreground="#80DFCE" TextWrapping="Wrap">После проверки USB нажмите «Запустить Dot». Для этого режима галочки выше не нужны.</TextBlock>
 <Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
 <DockPanel Margin="0,0,6,0"><TextBlock DockPanel.Dock="Top" Margin="0,0,0,6">Сводка для отправки</TextBlock>
 <TextBox Name="preview" Padding="10" IsReadOnly="True" Background="#1D232C" BorderThickness="0" Foreground="#D7E2EF" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto">Запустите «Снимок и аудит».</TextBox></DockPanel>
 <DockPanel Grid.Column="1" Margin="6,0,0,0"><TextBlock DockPanel.Dock="Top" Margin="0,0,0,6">Рекомендации · только чтение</TextBlock>
 <TextBox Name="advice" Padding="10" IsReadOnly="True" Background="#1D232C" BorderThickness="0" Foreground="#D7E2EF" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto">Полученные рекомендации не применяются автоматически.</TextBox></DockPanel></Grid>
-<StackPanel Grid.Row="3"><TextBlock Margin="0,9" TextWrapping="Wrap" Foreground="#B0BDD1">GitHub хранит историю отправок. Для анализа напишите «Проверь телефон» в чате. Любое изменение подтверждается в основном окне.</TextBlock>
-<StackPanel Orientation="Horizontal"><Button Name="sendNet" Background="#FFCF41" Foreground="#111720">Отправить сводку</Button><Button Name="getNet" Margin="8,0">Получить рекомендации</Button><Button Name="closeNet">К компонентам</Button></StackPanel></StackPanel>
+<StackPanel Grid.Row="3"><TextBlock Margin="0,9" TextWrapping="Wrap" Foreground="#B0BDD1">В режиме Dot отправляются только выбранные показатели. Панели выше относятся к ручному обмену 4.0.</TextBlock>
+<WrapPanel><Button Name="startDot" Margin="0,0,8,0" Background="#80DFCE" Foreground="#111720">Запустить Dot</Button><Button Name="sendNet" Background="#FFCF41" Foreground="#111720">Отправить 4.0</Button><Button Name="getNet" Margin="8,0">Рекомендации</Button><Button Name="closeNet">Назад</Button></WrapPanel></StackPanel>
 </Grid></Window>
 '@
 $cloud=[Windows.Markup.XamlReader]::Load((New-Object Xml.XmlNodeReader $cloudXml))
 
 $cloud.Height=[Math]::Min([double]690,[double][Windows.SystemParameters]::WorkArea.Height)
-foreach($n in 'repoName','testNet','clearNet','pat','autoNet','pollNet','netStatus','preview','advice','sendNet','getNet','closeNet'){Set-Variable $n $cloud.FindName($n)}
+foreach($n in 'repoName','testNet','clearNet','pat','autoNet','pollNet','netStatus','preview','advice','sendNet','getNet','closeNet','startDot'){Set-Variable $n $cloud.FindName($n)}
 $script:netBusy=$false
 $script:pendingUpload=$false
 $script:shutdown=$false
@@ -151,7 +155,7 @@ function goNet($job){
  $script:netId=if($job -eq 'send'){($script:payload|ConvertFrom-Json).reportId}else{$script:lastId}
  try{
  $script:netRun=[powershell]::Create()
- [void]$netRun.AddScript([IO.File]::ReadAllText("$root\exchange.ps1")).AddArgument($config).AddArgument($pat.Password).AddArgument($job).AddArgument($script:payload).AddArgument($script:netId).AddArgument($allowed)
+ [void]$netRun.AddScript([IO.File]::ReadAllText("$root\exchange.ps1")).AddArgument($config).AddArgument($pat.Password.Trim()).AddArgument($job).AddArgument($script:payload).AddArgument($script:netId).AddArgument($allowed).AddArgument($root)
  $script:netTask=$netRun.BeginInvoke()
  $script:netBusy=$true
  $testNet.IsEnabled=$getNet.IsEnabled=$sendNet.IsEnabled=$pat.IsEnabled=$clearNet.IsEnabled=$false
@@ -208,11 +212,98 @@ $closeNet.Add_Click({$cloud.Hide()})
 $openNet.Add_Click({if(!$cloud.Owner){$cloud.Owner=$w};[void]$cloud.ShowDialog()})
 $w.Add_Closed({$script:shutdown=$true;$pollTimer.Stop();$netTimer.Stop();$pat.Clear();$cloud.Close();if($script:netBusy){$netRun.Dispose()}})
 
+$script:dotOn=$false
+$dotTimer=[Windows.Threading.DispatcherTimer]::new()
+$dotTimer.Interval=[TimeSpan]::FromMilliseconds(250)
+function dotStatus([string]$msg){
+ $banner.Text=$msg
+ $log.AppendText("$(Get-Date -Format HH:mm:ss)   $msg`r`n")
+ $log.ScrollToEnd()
+}
+function lockDot($value){
+ $script:dotOn=$value
+ $check.IsEnabled=$scan.IsEnabled=$cards.IsEnabled=$openNet.IsEnabled=(!$value)
+ $cancel.IsEnabled=$false
+ $dotStop.Visibility=if($value){'Visible'}else{'Collapsed'}
+ $dotStop.IsEnabled=$value
+ $pendingPanel.Visibility='Collapsed'
+ $status.Text=if($value){'Dot   /   проверка подключения'}else{'Сеанс Dot завершён'}
+ $step.Text=if($value){'Проверка запросов раз в 10 секунд • USB привязан • можно свернуть окно'}else{'Для нового сеанса проверьте USB.'}
+}
+function stopDot {
+ $dotFlag.stop=$true
+ $dotStop.IsEnabled=$false
+ $pendingPanel.Visibility='Collapsed'
+ $status.Text='Завершаем сеанс…'
+}
+$dotStop.Add_Click({stopDot})
+$startDot.Add_Click({
+ if(!$script:verified){[void][Windows.MessageBox]::Show($cloud,'Сначала нажмите «Проверить USB и MSA» в основном окне.');return}
+ if(!$config -or !$pat.Password){netMessage 'Введите токен для приватного репозитория.';return}
+ if($script:netBusy){netMessage 'Дождитесь завершения обмена.';return}
+ $msg="Связать этот USB-телефон с $($config.repo) до остановки сеанса?`n`nЛюбой с правом записи в этот репозиторий сможет запросить сводку. Доступны версия Android, батарея, RAM, CPU, место, счётчики трафика и девять компонентов. GitHub хранит историю. Данные отправляются автоматически в приватную ветку dot-results-v5.`n`nКаждое изменение потребует вашего подтверждения на этом ПК. Сеанс можно остановить в основном окне."
+ if([Windows.MessageBox]::Show($cloud,$msg,'Проверка по запросу Dot','YesNo','Question','No') -ne 'Yes'){return}
+ try{
+ $script:dotEvents=New-Object 'System.Collections.Concurrent.ConcurrentQueue[string]'
+ $script:dotFlag=[hashtable]::Synchronized(@{stop=$false;decision='';verified=$script:verified;allowed=$allowed;root=$root;base=$base})
+ $script:dotRun=[powershell]::Create()
+ [void]$dotRun.AddScript([IO.File]::ReadAllText("$root\dot.ps1")).AddArgument($root).AddArgument($config).AddArgument($pat.Password.Trim()).AddArgument($dotFlag).AddArgument($dotEvents).AddArgument($allowed).AddArgument($base).AddArgument($script:verified)
+ $script:dotJob=$dotRun.BeginInvoke()
+ $pollNet.IsChecked=$autoNet.IsChecked=$false
+ $cloud.Hide()
+ lockDot $true
+ $dotTimer.Start()
+ }catch{netMessage 'Не удалось запустить Dot. Проверьте файлы сборки.'}
+})
+$dotNo.Add_Click({$dotFlag.decision='no';$pendingPanel.Visibility='Collapsed'})
+$dotYes.Add_Click({
+ $row=$script:dotPending
+ if(!$row -or $dotFlag.decision -ne 'wait'){return}
+ $message=$pendingTitle.Text+"`n`n"
+ if($row[1] -in 'disable','restore'){
+ $desc=($catalog|Where-Object {$_.Split('|')[0] -ceq $row[2]}).Split('|')
+ $message+="$($desc[2]). $($desc[3])`n`nОтключение создаёт локальный снимок, включая журналы уведомлений. Для возврата нужен работающий ADB."
+ }else{$message+='Изменится только масштаб анимации окон Android. Исходное значение хранится локально. Если значение уже изменено вручную, автоматического возврата не будет.'}
+ $message+="`n`nПодтвердите только если сами запросили это действие в Dot. Результат будет отправлен в GitHub."
+ $yes=[Windows.MessageBox]::Show($w,$message,'Подтверждение одного изменения','YesNo','Warning','No') -eq 'Yes'
+ if($dotFlag.decision -eq 'wait' -and $script:dotPending[3] -ceq $row[3]){
+ $dotFlag.decision=if($yes){"yes-$($row[3])"}else{'no'}
+ $pendingPanel.Visibility='Collapsed'
+ }
+})
+$dotTimer.Add_Tick({
+ $completed=$dotJob.IsCompleted
+ $ev=''
+ while($dotEvents.TryDequeue([ref]$ev)){
+ if($ev.StartsWith('CONFIRM|')){
+ $script:dotPending=$ev.Split('|')
+ $verbs=@{disable='Отключить пакет';restore='Вернуть пакет';window_half='Масштаб анимации окон 0,5×';window_restore='Вернуть прежний масштаб анимации окон'}
+ $pendingTitle.Text="$($verbs[$dotPending[1]])  $($dotPending[2])  •  $($dotPending[3])"
+ $pendingPanel.Visibility='Visible'
+ $status.Text='Ожидается подтверждение на ПК'
+ }else{
+ if($ev -like 'Dot подключён*'){$status.Text='Dot   /   подключено'}
+ if($ev -like 'Ошибка*'){$status.Text='Dot   /   проверьте сообщение в журнале'}
+ if($ev -like 'Результат отправлен*'){$status.Text='Dot   /   ожидание следующего задания';$pendingPanel.Visibility='Collapsed'}
+ dotStatus $ev
+ }
+ }
+ if($completed){
+ $dotTimer.Stop()
+ try{[void]$dotRun.EndInvoke($dotJob);if($dotRun.Streams.Error.Count){dotStatus 'Ошибка сценария Dot. Проверьте комплект файлов.'}}catch{dotStatus 'Сеанс прерван. Проверьте USB и доступ GitHub.'}
+ $dotRun.Dispose()
+ $script:verified=$null
+ lockDot $false
+ $pat.Clear()
+ if($script:exitAfterDot){$w.Close()}
+ }
+})
+
 function startAudit($full,$mode="audit",$target=""){
 try{
 $script:dir=if($full){Join-Path $base (Get-Date -Format 'yyyyMMdd-HHmmss-fff')}else{''}
 $script:q=New-Object 'System.Collections.Concurrent.ConcurrentQueue[string]'
-$script:flag=[hashtable]::Synchronized(@{stop=$false;mode=$mode;target=$target;base=$base;allowed=$allowed;verified=$script:verified})
+$script:flag=[hashtable]::Synchronized(@{stop=$false;mode=$mode;target=$target;base=$base;allowed=$allowed;verified=$script:verified;root=$root})
 $script:psjob=[powershell]::Create()
 [void]$psjob.AddScript([IO.File]::ReadAllText("$root\audit.ps1")).AddArgument("$root\platform-tools\adb.exe").AddArgument($dir).AddArgument($q).AddArgument($flag)
 $script:task=$psjob.BeginInvoke()
@@ -259,7 +350,7 @@ if($done){
 $check.Add_Click({ $script:verified=$null;startAudit $false list})
 $scan.Add_Click({startAudit $true})
 $cancel.Add_Click({$flag.stop=$true})
-$w.Add_Closing({if($timer.IsEnabled){if($cancel.IsEnabled){$flag.stop=$true};$_.Cancel=$true}})
+$w.Add_Closing({if($script:dotOn){$script:exitAfterDot=$true;stopDot;$_.Cancel=$true;return};if($timer.IsEnabled){if($cancel.IsEnabled){$flag.stop=$true};$_.Cancel=$true}})
 $folder.Add_Click({[void][IO.Directory]::CreateDirectory($base);Start-Process explorer.exe -ArgumentList ('"'+$base+'"')})
 $show.Add_Click({Start-Process explorer.exe -ArgumentList ('/select,"'+$dir+'\ChatGPT.json"')})
 [void]$w.ShowDialog()

@@ -1,31 +1,32 @@
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark"><title>POCO Optimizer • Диагностика POCO X7 по USB</title>
+<meta name="color-scheme" content="dark"><title>POCO Optimizer • Диагностика Android по USB</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101317;color:#f4f5f7;font:16px/1.55 system-ui,sans-serif}a{color:#86e7d3;text-underline-offset:4px}main{max-width:1120px;padding:0 5%;margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav,footer{padding:24px 0;border-bottom:1px solid #30353d}nav b{letter-spacing:.1em}nav b:before{content:"";background:#ffd344;display:inline-block;width:13px;height:13px;transform:skew(-20deg);margin-right:10px}nav a{color:#eaeef4;text-decoration:none;margin-left:14px}header{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6%;padding:72px 0 48px}h1{font-size:clamp(48px,7vw,80px);margin:18px 0;letter-spacing:-.06em;line-height:1.02}h2{font-size:30px;letter-spacing:-.035em;line-height:1.2}p,li,small{color:#b6c1d1}aside{padding:26px;border:1px solid #38404b;background:linear-gradient(145deg,#222a35,#181d24);border-radius:24px;box-shadow:0 16px 50px #0003}.tag{font-weight:700;font-size:13px;letter-spacing:.1em;color:#80dfce}.download{display:inline-block;margin:12px 0;background:#ffd344;color:#13171c;padding:15px 21px;border-radius:12px;font-weight:700;text-decoration:none}.download:hover{background:#ffe480}small{display:block}section,footer{padding:28px 0;border-top:1px solid #30353d}.number{color:#ffd344;font:600 14px monospace}.row{border-top:1px solid #39424d;padding:14px 0}.row span{color:#80dfce}ol{padding-left:22px}li{padding:6px 0}details{padding:17px 0;border-bottom:1px solid #30353d}summary{cursor:pointer;font-weight:600}code{overflow-wrap:anywhere}svg{width:100%;height:110px}footer{font-size:14px;color:#acb7c3}@media(max-width:760px){header{display:block;padding-top:36px}aside{margin-top:32px}nav a{margin:0 12px 0 0}}
 </style>
 <main>
 <nav><b>POCO OPTIMIZER</b><div><a href="#start">Инструкция</a><a href="#faq">Вопросы</a><a href="https://github.com/deeod909/POCO-Optimizer">GitHub ↗</a></div></nav>
-<header><div><div class="tag">ВЕРСИЯ 4.0　 /　 WINDOWS x64</div>
-<h1>Проверка<br>POCO X7</h1><p>Подключите смартфон по USB, проверьте работу системных служб и сохраните доступные настройки на компьютере. Вы сами выбираете, какие пакеты отключать.</p>
-<a class="download" href="downloads/POCO-Optimizer-4.0-lite.zip" download>↓　Скачать 4.0 Lite · ZIP</a>
+<header><div><div class="tag">ВЕРСИЯ 5.0　 /　 WINDOWS x64</div>
+<h1>Android<br>и Dot</h1><p>Попросите Dot проверить телефон. Windows соберёт выбранные показатели по USB и отправит результат в ваш приватный репозиторий.</p>
+<a class="download" href="downloads/POCO-Optimizer-5.0-lite.zip" download>↓　Скачать 5.0 Lite · ZIP</a>
 <small>Windows 10 и 11 · Потребуется <a href="https://developer.android.com/tools/releases/platform-tools">ADB от Google</a></small></div>
 <aside><span class="tag">ВОЗМОЖНОСТИ</span>
 <svg viewBox="0 0 350 105" aria-hidden="true" fill="none"><path stroke="#536072" stroke-dasharray="4 5" d="M4 57H346"/><path stroke="#ffd344" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M4 57H57L69 44 86 65 112 26 137 90 165 12 190 74 212 42 228 57H340"/><circle cx="340" cy="57" r="7" fill="#80dfce"/></svg>
-<div class="row">Проверки аудита<span>43</span></div><div class="row">Карточки пакетов<span>9</span></div><div class="row">Подключение<span>USB / ADB</span></div><div class="row">Обмен по умолчанию<span>Выключен</span></div>
+<div class="row">Группы показателей<span>8</span></div><div class="row">Пакеты POCO X7<span>9</span></div><div class="row">Подключение<span>USB / ADB</span></div><div class="row">Обмен по умолчанию<span>Выключен</span></div>
 </aside></header>
 <section id="start"><div class="number">01 / ЗАПУСК</div><h2>Первый аудит</h2><ol>
 <li>Распакуйте ZIP. Скопируйте папку <code>platform-tools</code> с adb.exe и DLL из официальной сборки Google рядом с <code>POCO-X7.exe</code>.</li>
 <li>Включите USB-отладку на смартфоне. Подключитесь кабелем для передачи данных. Подтвердите доступ только для доверенного ПК.</li>
 <li>Запустите <code>POCO-X7.exe</code>, нажмите «Проверить USB и MSA», затем «Снимок и аудит». Обе операции только читают данные телефона.</li>
-<li>Прочитайте результаты. Личные данные из папок private и Recovery храните на компьютере.</li></ol>
+<li>Для сеанса Dot используйте «Dot и GitHub». В Lite потребуется настроить приватный репозиторий по инструкции в README.txt. Папки private и Recovery храните на компьютере.</li></ol>
 <p>Приложение без цифровой подписи. <a href="https://github.com/deeod909/POCO-Optimizer/tree/main/app">Посмотреть исходники</a></p></section>
 <section id="faq"><div class="number">02 / БЕЗОПАСНОСТЬ</div><h2>Что важно знать</h2>
-<details open><summary>Какие данные отправляются в GitHub?</summary><p>По умолчанию все данные остаются на ПК. Обмен требует личного приватного репозитория и отдельной настройки. Перед отправкой доступен просмотр сводки. GitHub сохраняет историю коммитов. Сайт не принимает отчёты или токены.</p></details>
-<details><summary>Как получить рекомендации?</summary><p>Следуйте <a href="https://github.com/deeod909/POCO-Optimizer/blob/main/app/README.txt">инструкции по подключению</a>. После отправки сводки запросите анализ в чате с доступом к вашему репозиторию. Рекомендации отображаются как текст. Все изменения подтверждаются на ПК.</p></details>
+<details open><summary>Какие данные отправляются в GitHub?</summary><p>По умолчанию все данные остаются на ПК. Обмен требует личного приватного репозитория и отдельной настройки. После согласия на сеанс Dot выбранные показатели отправляются автоматически. GitHub сохраняет историю коммитов. Сайт не принимает отчёты или токены.</p></details>
+<details><summary>Как получить рекомендации?</summary><p>Следуйте <a href="https://github.com/deeod909/POCO-Optimizer/blob/main/app/README.txt">инструкции по подключению</a>. Настройте Dot на события новых коммитов в открытом PR с результатами. Запустите сеанс и напишите Dot «Проверь телефон». Все изменения подтверждаются на ПК.</p></details>
 <details><summary>Можно ли вернуть пакет?</summary><p>«Вернуть» восстанавливает исходный режим пакета из локальной записи. Нужны работающий ADB и сохранённая папка Recovery. Снимок не заменяет резервную копию личных данных. Если Android запретил отключение, оставьте пакет включённым.</p></details>
+<details open><summary>Что нового в 5.0?</summary><p>Выбор показателей через GitHub, проверка запросов каждые 10 секунд, привязка к одному USB-устройству и отправка результатов в отдельную ветку. Изменения требуют подтверждения на ПК. <a href="https://github.com/deeod909/POCO-Optimizer/blob/main/app/PROTOCOL.md">Формат запроса</a></p></details>
 <details><summary>Что изменилось в 4.0?</summary><p>Появились предпросмотр сводки, добровольная автоотправка, проверка ответов раз в 30 секунд и привязка рекомендаций к конкретной отправке. Сохранились сверка MSA и локальный журнал из 3.1.</p></details>
-<details><summary>Контрольная сумма Lite · SHA-256</summary><code>0342e1799767a8c3795ba8ad6fc55cfcaeafadae7a80d5119c16fd6299247c35</code></details>
+<details><summary>Контрольная сумма Lite · SHA-256</summary><code>99d7517dcf67a6f493501d26f82e4b25b4785f12a872f79eccaf65d6e3314e99</code></details>
 </section><footer>Независимый проект для POCO X7 <a href="https://github.com/deeod909/POCO-Optimizer/commits/main/">История изменений ↗</a></footer>
 </main></html>

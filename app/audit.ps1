@@ -5,38 +5,7 @@ function say($msg){
  if($msg -like 'OK|*'){$script:outcome='completed'}
  if($msg -like 'ERR|*'){$script:outcome=if($msg -match 'Отказ Android'){'denied'}else{'error'}}
  $queue.Enqueue([string]$msg)}
-function readPhone($cmd){
- if($flag.stop){throw 'Остановлено пользователем'}
- $p=New-Object Diagnostics.Process
- $s=$p.StartInfo
- $s.FileName=$adb
- $s.Arguments=if(!$cmd){"-d get-serialno"}else{"$selector shell $cmd"}
- $s.UseShellExecute=$false
- $s.CreateNoWindow=$true
- $s.RedirectStandardOutput=$true
- $s.RedirectStandardError=$true
- $s.StandardOutputEncoding=[Text.Encoding]::UTF8
- try{
- [void]$p.Start()
- $o=$p.StandardOutput.ReadToEndAsync()
- $e=$p.StandardError.ReadToEndAsync()
- $clock=[Diagnostics.Stopwatch]::StartNew()
- while(!$p.WaitForExit(150)){if($flag.stop -or $clock.Elapsed.TotalSeconds -gt 60){$p.Kill();throw 'Прервано или превышено время ожидания'}}
- $err=$e.Result
- if($err -match 'unauthorized'){throw 'Разрешите отладку на телефоне для своего ПК'}
- if($err -match 'more than one'){throw 'Оставьте один телефон по USB'}
- $response=$err
- if($p.ExitCode -ne 0 -or $o.Result -match '(?im)^\s*(Permission Denial|SecurityException|java.lang.SecurityException|Error:|Can.t find service|Exception occurred while executing)'){$response+=" "+$o.Result}
- if($response -match '(?i)SecurityException|not allowed|Permission deni|Security exception|cannot disable'){
- $why=$Matches[0]
- if($response -match 'android\.permission\.[A-Z_]+'){$why=$Matches[0]}
- elseif($response -match '(?i)protected package|cannot disable|not allowed to change component state'){$why=$Matches[0]}
- throw "Отказ Android • $cmd • $why."
- }
- if($p.ExitCode -ne 0 -or $response -ne $err){throw "Ошибка ADB $($p.ExitCode) • $cmd."}
- return $o.Result
- }finally{$p.Dispose()}
-}
+. (Join-Path $flag.root 'usb.ps1')
 try{
  $selector="-d"
  $serial=(readPhone "").Trim()
@@ -46,7 +15,8 @@ try{
  }else{$selector="-s $serial"}
  $model=(readPhone 'getprop ro.product.model').Trim()
  $device=(readPhone 'getprop ro.product.device').Trim()
- if($model -ne '24095PCADG' -and $model -notmatch '^POCO X7$'){throw "Другая модель ($model). Сбор отменён"}
+ if(!$model){throw 'Не удалось определить модель'}
+ if($model -notmatch '^(24095PCADG|POCO X7)$' -and $flag.mode -in 'off','undo'){throw 'Карточки Xiaomi доступны только для POCO X7'}
  say "USB подключён   •   $model   /   $device"
  $mode=$flag.mode
  $target=$flag.target
@@ -107,6 +77,7 @@ try{
  }
  function change($verb,$expected){
  if($flag.stop){throw 'Отменено'}
+ if($flag.expires -and [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() -ge $flag.expires){throw 'Срок разрешения истёк'}
  say 'LOCK'
  Add-Content -LiteralPath $journal -Value "$(Get-Date -Format o) $target $verb pending" -Encoding UTF8
  $reason=''
@@ -188,7 +159,7 @@ foreach ($pkg in $targets) {
  $plan["50-$pkg"]="dumpsys package $pkg"
 }
 $failed=@()
-$summary=[ordered]@{model='POCO X7';packages=[ordered]@{};battery=[ordered]@{}}
+$summary=[ordered]@{model='Android';packages=[ordered]@{};battery=[ordered]@{}}
 $i=0
 foreach($key in $plan.Keys){
  if($flag.stop){throw 'Сбор остановлен. Частичные данные сохранены'}

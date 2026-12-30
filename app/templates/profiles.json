@@ -1,0 +1,9 @@
+{
+  "schema": "poco.profiles.v1",
+  "profiles": {
+    "full": ["system","battery","memory","storage","cpu","network","packages","services"],
+    "quick": ["system","battery","memory","storage"],
+    "privacy": ["packages","services","network"],
+    "performance": ["cpu","memory","storage","battery"]
+  }
+}

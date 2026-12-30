@@ -1,40 +1,6 @@
-﻿param($config,$secret,$job,$payload,$reportId,$allowed)
+﻿param($config,$secret,$job,$payload,$reportId,$allowed,$root=$PSScriptRoot)
 $ErrorActionPreference='Stop'
-function Invoke-GitHub([string]$suffix,$body=$null){
- $url="https://api.github.com/repos/$($config.repo)$suffix"
- $req=[Net.HttpWebRequest]::Create($url)
- $req.AllowAutoRedirect=$false
- $req.UserAgent='POCO-Optimizer/4.0'
- $req.Accept='application/vnd.github+json'
- $req.Timeout=14000
- $req.ReadWriteTimeout=14000
- $req.Headers['Authorization']='Bearer '+$secret
- $req.Headers['Cache-Control']='no-cache'
- $res=$null
- try{
- if($null -ne $body){
- $req.Method='PUT'
- $req.ContentType='application/json; charset=utf-8'
- $bytes=[Text.Encoding]::UTF8.GetBytes(($body|ConvertTo-Json -Compress))
- $req.ContentLength=$bytes.Length
- $stream=$req.GetRequestStream()
- try{$stream.Write($bytes,0,$bytes.Length)}finally{$stream.Dispose()}
- }
- $res=$req.GetResponse()
- if([int]$res.StatusCode -notin 200,201){throw 'STATUS'}
- $reader=[IO.StreamReader]::new($res.GetResponseStream())
- try{
- $buf=New-Object char[] 131073
- $count=$reader.ReadBlock($buf,0,$buf.Length)
- if($count -ge $buf.Length){throw 'SIZE'}
- return ([string]::new($buf,0,$count)|ConvertFrom-Json)
- }finally{$reader.Dispose()}
- }catch [Net.WebException]{
- $code=[int]$_.Exception.Response.StatusCode
- if($code -eq 404 -and $suffix -match '\?ref=main$'){return $null}
- throw "HTTP$code"
- }finally{if($res){$res.Close()}}
-}
+. (Join-Path $root "github.ps1")
 function Read-Advice($raw,$rid,$packages){
  if(!$raw){return 'Ожидаем рекомендации. Напишите в чате «Проверь телефон».'}
  if($raw.type -ne 'file' -or $raw.encoding -ne 'base64' -or $raw.size -gt 16384){throw 'PLAN'}
@@ -51,11 +17,8 @@ function Read-Advice($raw,$rid,$packages){
  return ($lines -join "`n`n")
 }
 function Sync-Private {
- if($config.repo -cnotmatch '^[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+$' -or $config.id -notmatch '^\d+$'){throw 'CONFIG'}
- if($secret -cnotmatch '^github_pat_[a-zA-Z0-9_]+$'){throw 'TOKEN'}
- $meta=Invoke-GitHub ''
- if(!$meta -or $meta.private -ne $true -or $meta.visibility -cne 'private' -or [string]$meta.id -ne [string]$config.id -or $meta.full_name -ine $config.repo -or $meta.default_branch -cne 'main'){throw 'PRIVATE'}
- if($job -eq 'check'){return 'Приватный репозиторий подтверждён. Доступ на чтение есть.'}
+ Assert-Private
+ if($job -eq 'check'){[void](Invoke-GitHub '/contents?ref=main');return 'Репозиторий приватный. Файлы доступны для чтения. Запись проверяется при отправке.'}
  if($reportId -cnotmatch '^[a-f0-9]{32}$'){throw 'ID'}
  if($job -eq 'send'){
  $old=Invoke-GitHub '/contents/exchange/latest.json?ref=main'
@@ -75,13 +38,5 @@ try{
  [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
  Sync-Private
 }catch{
- $why=switch -Regex ($_.Exception.Message){
- '^HTTP401$|^TOKEN$' {'Нужен действующий fine-grained токен GitHub.';break}
- '^HTTP403$|^HTTP429$' {'Проверьте права Contents и лимиты GitHub.';break}
- '^HTTP404$|^PRIVATE$|^CONFIG$' {'Репозиторий недоступен, сменил настройки или не является приватным.';break}
- '^HTTP409$|^HTTP422$' {'Конфликт версий. Повторите отправку вручную.';break}
- '^PLAN$|^SIZE$' {'Формат или размер рекомендаций не поддерживается.';break}
- default {'Не удалось завершить обмен. Проверьте сеть, доступ и формат ответа.'}
- }
- return "Ошибка • $why"
+ return Explain $_.Exception.Message
 }
